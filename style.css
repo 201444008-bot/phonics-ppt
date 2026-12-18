@@ -41,7 +41,9 @@
 .card.word .w{font-family:Jua,sans-serif;font-size:5.4cqw;color:#22313a;line-height:1.1}
 .card.word .p{font-family:Jua,sans-serif;font-size:3.6cqw;color:#1f7a3c;animation:pop .45s ease}
 .card.word.kid{transform:translateX(5cqw) rotate(4deg);border-color:#f0a020}
-.card.pic .emo{font-size:8.5cqw;line-height:1}
+.card.pic .emo{font-size:8.5cqw;line-height:1;text-align:center}
+.card.pic .emo:has(br){font-size:5cqw;line-height:1.1}
+.card.pic .emo svg{width:15cqw;height:11cqw;display:block}
 .card.pic .cap{font-size:1.4cqw;color:#889}
 .card.rule{max-width:34cqw;background:#eef7ff;border-color:#6aa2d8;font-size:1.9cqw;line-height:1.5;color:#22313a;align-items:flex-start}
 .card.rule .rt{display:block}
