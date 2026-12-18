@@ -28,4 +28,11 @@ document.querySelectorAll('.unit').forEach((u,k)=>{
    w.onclick=()=>openWorkbook(uid,(k+1)+'단원 '+t+' · 단원 교재'); h.appendChild(w); }
 });
 document.getElementById('wbExtra').onclick=()=>openWorkbook('extra','심화 학습 · 부록');
+// 교재 QR: #차시id 또는 #u단원 으로 열면 해당 수업이 바로 열림
+function openFromHash(){ const id=decodeURIComponent(location.hash.slice(1)); if(!id) return;
+ const b=document.querySelector('.ls[data-id="'+id+'"]'); if(b){ b.click(); return; }
+ const m=id.match(/^u(\d)$/); if(m){ const u=document.querySelectorAll('.unit')[m[1]-1]; const bt=u&&u.querySelector('.uintro'); if(bt) bt.click(); return; }
+ const w=id.match(/^wb-(.+)$/); if(w&&hasWorkbook(w[1])) openWorkbook(w[1],'교재 활동지');
+}
+openFromHash(); window.addEventListener('hashchange',openFromHash);
 </script></body></html>
