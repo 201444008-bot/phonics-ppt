@@ -21,3 +21,5 @@
 #stage img{position:absolute;-webkit-user-drag:none;pointer-events:none}#stage .bg{inset:0;width:100%;height:100%}
 #stage .ly.trig{pointer-events:auto;cursor:pointer}
 :fullscreen #bar{opacity:.0;transition:.3s}:fullscreen #bar:hover{opacity:1}
+#toc .contact{margin:8px 32px 32px;padding:14px 18px;background:#fff;border-radius:14px;color:#4b6b7c;font-size:15px;line-height:1.6;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+#toc .contact a{color:#2a5d78;font-weight:700;text-decoration:none}#toc .contact a:hover{text-decoration:underline}
