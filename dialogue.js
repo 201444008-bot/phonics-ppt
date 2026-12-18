@@ -53,15 +53,83 @@ const emoFor=a=>{for(const [k,e] of EMO) if(a.includes(k)) return e; return '�
 
 const ini=c=>{const n=c.charCodeAt(0)-0xAC00;return n>=0&&n<11172?Math.floor(n/588):-1;};
 const cv=c=>{const n=c.charCodeAt(0)-0xAC00;return n>=0&&n<11172?Math.floor(n/28):-1;};
-function speakable(s){
-  s=s.replace(/\([^)]*\)/g,' ');
+// 자모를 글자 이름(기역·디귿…)이 아니라 소리로 읽기
+// 받침 자리의 대표음 7개 → 윽 은 읃 을 음 읍 응, 첫소리 자리와 그 밖의 글자 → 그 느 드 르 …
+const JCODA={'ㄱ':'윽','ㄴ':'은','ㄷ':'읃','ㄹ':'을','ㅁ':'음','ㅂ':'읍','ㅇ':'응'};
+const JONSET={'ㄱ':'그','ㄲ':'끄','ㄴ':'느','ㄷ':'드','ㄸ':'뜨','ㄹ':'르','ㅁ':'므','ㅂ':'브','ㅃ':'쁘','ㅅ':'스','ㅆ':'쓰','ㅇ':'이응','ㅈ':'즈','ㅉ':'쯔','ㅊ':'츠','ㅋ':'크','ㅌ':'트','ㅍ':'프','ㅎ':'흐'};
+const JNAME={'ㄱ':'기역','ㄲ':'쌍기역','ㄴ':'니은','ㄷ':'디귿','ㄸ':'쌍디귿','ㄹ':'리을','ㅁ':'미음','ㅂ':'비읍','ㅃ':'쌍비읍','ㅅ':'시옷','ㅆ':'쌍시옷','ㅇ':'이응','ㅈ':'지읒','ㅉ':'쌍지읒','ㅊ':'치읓','ㅋ':'키읔','ㅌ':'티읕','ㅍ':'피읖','ㅎ':'히읗'};
+const JCLU={'ㄳ':'ㄱㅅ','ㄵ':'ㄴㅈ','ㄶ':'ㄴㅎ','ㄺ':'ㄹㄱ','ㄻ':'ㄹㅁ','ㄼ':'ㄹㅂ','ㄽ':'ㄹㅅ','ㄾ':'ㄹㅌ','ㄿ':'ㄹㅍ','ㅀ':'ㄹㅎ','ㅄ':'ㅂㅅ'};
+const ONSET_CUE=/(첫소리|첫 소리|첫 자음|첫자음|초성|뒤에 오는|뒤 글자|뒤의|다음 글자|뒷글자|뒤 소리|뒷소리|뒤 첫소리|뒤에서 |뒤라서 |뒤에 [‘'〈⟪]?(?=[ㄱ-ㅎ]))/g;
+const CODA_CUE=/(받침|앞 글자|앞의|끝소리|끝 소리|대표 소리|대표소리|대표음)/g;
+const EMPTY_O=/^[’'〉⟫]?\s*(을 만나|은 호수|동굴|호수|에 빠|으로 퐁|에 퐁|으로 시작|자리|이 와|이 없|이 아니라| 이 없|으로 시작)/;
+const PART=[['이에요','예요'],['이었','였'],['이라','라'],['이고','고'],['이나','나'],['이랑','랑'],['으로','로'],['은','는'],['을','를'],['과','와'],['이','가']];
+const syl=c=>{const n=c.charCodeAt(0)-0xAC00;if(n<0||n>=11172)return null;return{on:'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'[Math.floor(n/588)],co:' ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ'[n%28]};};
+// ⟪ ⟫ : 교재에서 [ ] 안에 쓴 자모(실제 소리)
+function jamoMark(s){ return s.replace(/\[([ㄱ-ㅎ](?:\s*[·,]\s*[ㄱ-ㅎ])*)\]/g,'⟪$1⟫'); }
+// 한 문장(절) 안의 각 자모가 받침(c)인지 첫소리(o)인지
+function jamoRoles(cl){
+  const cues=[]; let m;
+  for(const [re,role] of [[ONSET_CUE,'o'],[CODA_CUE,'c']]){ re.lastIndex=0; while((m=re.exec(cl))) cues.push([m.index,role]); }
+  const roles=[]; let inB=false;
+  for(let pos=0;pos<cl.length;pos++){
+    const j=cl[pos];
+    if(j==='⟪'){inB=true;continue;} if(j==='⟫'){inB=false;continue;}
+    if(!/[ㄱ-ㅎ]/.test(j)) continue;
+    let role='c',best=-1; for(const [i,r] of cues) if(i<pos&&i>best){best=i;role=r;}
+    // ‘랑’의 ㄹ / ‘명’의 ㅇ : 바로 앞 글자에서 그 자모가 첫소리인지 받침인지로 판단
+    const sm=cl.slice(Math.max(0,pos-5),pos).match(/([가-힣])[’'〉]?의\s*[‘'〈]?$/);
+    if(sm){ const S=syl(sm[1]); if(S&&S.on===j&&S.co!==j) role='o'; else if(S&&S.co===j) role='c'; }
+    if(/^[’'〉]?\s*(받침|뒤에|뒤라서|뒤에서|앞에서)/.test(cl.slice(pos+1,pos+6))&&!sm) role='c';
+    if(j==='ㅇ' && EMPTY_O.test(cl.slice(pos+1,pos+10)) && !inB) role='o';
+    roles.push({pos,j,role,inB});
+  }
+  return roles;
+}
+function jamoSpeak(s,over){
+  s=s.replace(/([ㄱ-ㅎ])\s*·\s*(?=[ㄱ-ㅎ])/g,'$1, ');
+  let idx=0;
+  s=s.split(/(?<=[.?!]|,(?![^⟪]*⟫))/).map(cl=>{
+    const R=jamoRoles(cl); let out='', last=0;
+    for(const r of R){
+      let role=(over&&over[idx])||r.role; idx++;
+      let snd;
+      if(JCLU[r.j]){ const [a,b]=JCLU[r.j].split(''); snd=(JCODA[a]||JONSET[a])+JONSET[b]; }
+      else if(role==='n') snd=JNAME[r.j];
+      else snd=(role==='c'&&JCODA[r.j])?JCODA[r.j]:JONSET[r.j];
+      // ‘받침 ㅊ은 [츠]로 읽지 않고’처럼 소리와 대비할 때는 글자 이름
+      if(role!=='c'&&cl.includes('['+snd+']')) snd=JNAME[r.j];
+      out+=cl.slice(last,r.pos)+snd+'\u2063'; last=r.pos+1;
+    }
+    return (out+cl.slice(last)).replace(/[⟪⟫]/g,'');
+  }).join('');
+  // 소리 뒤 조사를 그 소리의 끝(모음/받침/ㄹ)에 맞추기
+  const PV={'이에요':'예요','이었':'였','이라':'라','이고':'고','이나':'나','이랑':'랑','으로':'로','은':'는','을':'를','과':'와','이':'가'};
+  const PC={}; for(const k in PV) PC[PV[k]]=k;
+  s=s.replace(/([가-힣])\u2063([’'〉]?)(\s?)(이에요|예요|이었|였|이라|라고|이고|이나|이랑|으로|로|은|는|을|를|과|와|이|가)(?![가-힣])|([가-힣])\u2063([’'〉]?)(이에요|예요|이었|였|이라|이고|이나|이랑|으로|로)/g,(m,a,q,sp,p,a2,q2,p2)=>{
+    const ch=a||a2, qq=q||q2||'', pp=(p||p2); const fin=(ch.charCodeAt(0)-0xAC00)%28;
+    let base=pp==='라고'?'라':pp;
+    let out;
+    if(fin===0) out=PC[base]?base:(PV[base]||base);
+    else { out=PV[base]?base:(PC[base]||base); if(fin===8&&out==='으로') out='로'; }
+    if(pp==='라고') out+= '고';
+    if(sp&&!/^(이|가)$/.test(pp)) return m.replace(/\u2063/g,'');
+    return ch+qq+out;
+  });
+  return s.replace(/\u2063/g,'');
+}
+
+// 문맥으로 정하기 어려운 곳은 직접 지정 (o: 첫소리, c: 받침, n: 글자 이름)
+const JROLE={"parksj:2":{"1":"o"},"parksh2:6":{"0":"o"},"leeys:2":{"3":"o"},"leeys:5":{"0":"o"},"leeys:6":{"2":"o"},"leeys:8":{"0":"o"},"kimsh:3":{"7":"o"},"kimsh:5":{"2":"o"},"kimsh:7":{"1":"o"},"jeonsg:3":{"1":"o","2":"o"},"jeonsg:4":{"3":"o"},"jeonsg:8":{"1":"o"},"jeonsg:10":{"1":"o"},"kimeb:7":{"0":"o"},"shinej:3":{"3":"o"},"kimsj:2":{"1":"o"},"kimsj:3":{"2":"o","3":"o"},"kimsj:4":{"0":"o"},"kimsj:7":{"0":"o"},"parkhsu:3":{"2":"o","3":"o"},"kimdw:2":{"2":"o"},"hongks:2":{"1":"o"},"hongks:3":{"0":"o","1":"o"},"hongks:4":{"2":"o"},"hongks:7":{"0":"o"},"kimcy:2":{"2":"o"},"kimcy:5":{"0":"o"},"jeonghy:2":{"2":"o","3":"o"},"jeonghy:3":{"2":"o","5":"o","6":"o"},"jeonghy:4":{"0":"o","1":"o"},"jeonghy:7":{"2":"o","3":"o"},"jeonghy:8":{"1":"c","2":"c"},"jeonghy:10":{"1":"o","2":"o"},"yoonyw:3":{"1":"o","2":"o"},"yoonyw:5":{"0":"o"},"yoonyw:7":{"0":"o","1":"o"},"yoonyw:8":{"1":"o"},"yoonyw:10":{"1":"o"},"kimgy:2":{"3":"o"},"kimgy:3":{"1":"o"},"kimgy:4":{"1":"o"},"kimgy:7":{"1":"o"},"u2:2":{"1":"o"},"u2:3":{"2":"o"},"u2:4":{"1":"o"},"u4:2":{"1":"o","2":"o","3":"o"},"u4:3":{"3":"o"},"u4:4":{"2":"o"},"u5:2":{"4":"o","5":"o"},"u5:4":{"4":"o","5":"o"},"u6:2":{"3":"o","4":"o"},"u6:3":{"2":"o"},"u6:4":{"3":"o","4":"o"},"u6:8":{"1":"o"},"u7:2":{"1":"o","3":"o"},"u7:3":{"3":"o"},"u7:4":{"1":"o","3":"c"},"u7:8":{"1":"o"},"kimjy:2":{"1":"o"},"kimjy:3":{"0":"o"},"kimjy:4":{"0":"o"},"kimjy:6":{"0":"o"},"kimjy:7":{"0":"o"},"kimjy:8":{"0":"o"},"kimjy:10":{"0":"o"},"u9:2":{"0":"o"},"u9:3":{"0":"o"},"u9:4":{"0":"o","1":"o"},"u9:5":{"0":"o"},"u9:6":{"0":"o"},"u9:8":{"0":"o"},"parksk:10":{"0":"n"}};
+
+function speakable(s,key){
+  s=jamoMark(s.replace(/\([^)]*\)/g,' '));
   s=s.replace(/((?:[가-힣]+\s+){0,2}[가-힣]+)\s*\[([가-힣\s]+)\]/g,(m,pre,p)=>{
     const w=pre.split(/\s+/), pc=p.replace(/\s/g,'');
     for(let k=Math.min(3,w.length);k>=1;k--){const x=w.slice(-k).join(''); if(x.length===pc.length&&cv(x)===cv(pc)) return w.slice(0,-k).concat(['«'+p+'»']).join(' ');}
     return pre+' «'+p+'»';});
   s=s.replace(/\[([^\]]+)\]/g,(m,p)=>' '+p.replace(/·/g,', '));
   s=s.replace(/«([^»]+)»(?=[가-힣])/g,'$1|').replace(/[«»]/g,'');
-  return s.replace(/[‘’'〈〉"“”]/g,'').replace(/\s+/g,' ').trim();
+  return jamoSpeak(s,JROLE[key]).replace(/[‘’'〈〉"“”]/g,'').replace(/\s+/g,' ').trim();
 }
 function fmt(s){
   return esc(s).replace(/\[([^\]]+)\]/g,'<b class="pr">[$1]</b>').replace(/\(([^)]*)\)/g,'<i class="gest">($1)</i>');
@@ -184,7 +252,7 @@ function go(n){
   const lead=act?700:250;
   timer=setTimeout(()=>{
     if(my!==token) return;
-    const text=speakable(say);
+    const text=speakable(say,curId+':'+n);
     const done=()=>{ if(my!==token) return; mouth(false); if(playing) timer=setTimeout(()=>{ if(my===token) go(i+1); },650); };
     if(!text){ done(); return; }
     mouth(true,who);
