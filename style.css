@@ -99,3 +99,36 @@
 #toc .uintro{margin-left:auto;font-size:12px;border:0;border-radius:12px;padding:3px 9px;background:#2a5d78;color:#fff;cursor:pointer;font-family:'Nanum Gothic',sans-serif}
 #toc .ls.donly em{background:#e6f4ea;color:#1f7a3c}
 #toc .ls .dl{font-size:11px;color:#1f7a3c;margin-left:6px}
+
+/* ===== 교재 활동지 ===== */
+#wb{position:fixed;inset:0;background:#e9ecef;display:flex;flex-direction:column;z-index:50}#wb[hidden]{display:none}
+#wbBar{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:6px 10px;background:#fff;border-bottom:1px solid #dee2e6;font-size:14px}
+#wbBar button{border:1px solid #ced4da;background:#f8f9fa;border-radius:8px;padding:5px 10px;cursor:pointer;font:inherit;color:#212529}
+#wbBar button:hover{background:#e9ecef}#wbBar button.on{background:#ffe066;border-color:#f08c00}
+#wbTitle{font-weight:700;color:#343a40;max-width:28vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#wbTabs{display:flex;gap:4px;flex-wrap:wrap}#wbTabs button{padding:4px 9px;font-size:13px}
+#wbBar .sp{flex:1}#wbBar .grp{display:flex;gap:4px;align-items:center}
+#wbBar .col{width:28px;height:28px;padding:0;border-radius:50%;background:var(--c);border:3px solid #fff;box-shadow:0 0 0 1px #adb5bd}
+#wbBar .col.on{box-shadow:0 0 0 3px #f08c00;background:var(--c)}
+#wbBar .tl{min-width:34px;padding:4px 6px}
+#wbBar .blank{font-size:13px;color:#495057;display:flex;gap:3px;align-items:center;cursor:pointer}
+#wbScroll{flex:1;overflow:auto;padding:14px 8px 30px}
+#wbPage{position:relative;width:min(920px,100%);margin:0 auto;box-shadow:0 2px 12px rgba(0,0,0,.18);background:#fff;line-height:0}
+#wbImg{width:100%;display:block;user-select:none;-webkit-user-drag:none}
+#wbCv{position:absolute;left:0;top:0;touch-action:none;cursor:crosshair}
+#wbNav{display:flex;justify-content:center;align-items:center;gap:14px;margin:14px 0;font-size:15px;color:#495057}
+#wbNav button{border:0;background:#4263eb;color:#fff;border-radius:10px;padding:9px 18px;font:inherit;cursor:pointer}#wbNav button:disabled{opacity:.35;cursor:default}
+#wbPrintArea{display:none}
+.ls .wbk,.unit .uwb{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:10px;background:#e7f5ff;color:#1864ab;font-size:12px;font-style:normal;cursor:pointer;border:1px solid #a5d8ff}
+.ls .wbk:hover{background:#d0ebff}
+.unit .uwb{font-size:13px;padding:3px 10px;vertical-align:middle;font-weight:600}
+#toc .extra{text-align:center;margin:10px 0 0}#toc .extra button{border:1px solid #a5d8ff;background:#e7f5ff;color:#1864ab;border-radius:10px;padding:7px 14px;font:inherit;cursor:pointer}
+#bar #wbOpen{background:#1971c2}#bar #wbOpen:hover{background:#1c7ed6}
+.endbox .wbgo{background:#1971c2!important;color:#fff!important}
+@media print{
+  @page{size:A4;margin:0}
+  body>*{display:none!important}
+  #wbPrintArea{display:block!important}
+  #wbPrintArea img{display:block;width:210mm;height:297mm;object-fit:contain;page-break-after:always;break-after:page}
+  #wbPrintArea img:last-child{page-break-after:auto;break-after:auto}
+}

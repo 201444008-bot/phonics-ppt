@@ -77,12 +77,14 @@ function next(){
   const S=L.slides[si];
   if(step<S.steps.length){playStep(S.steps[step]); step++; autoRun(); return;}
   if(si<L.slides.length-1) show(si+1);
+  else if(window.hasWorkbook&&hasWorkbook(L.id)) toWB();
 }
+function toWB(){ openWorkbook(L.id, L.title+' · 교재 활동지', ()=>{ $('#player').hidden=false; }); }
 function prev(){ if(si>0) show(si-1); else show(0); }
 
 window.openLesson=function(data){
   L=data; $('#toc').hidden=true; $('#player').hidden=false;
-  $('#ltitle').textContent=data.title; const ar=data.ar||16/9, st=$('#stage'); st.style.aspectRatio=ar; st.style.width=`min(100vw, calc((100vh - 46px) * ${ar}))`; show(0);
+  $('#ltitle').textContent=data.title; const wb=$('#wbOpen'); if(wb) wb.hidden=!(window.hasWorkbook&&hasWorkbook(data.id)); const ar=data.ar||16/9, st=$('#stage'); st.style.aspectRatio=ar; st.style.width=`min(100vw, calc((100vh - 46px) * ${ar}))`; show(0);
   document.documentElement.requestFullscreen?.().catch(()=>{});
 };
 window.closeLesson=function(){
@@ -91,7 +93,7 @@ window.closeLesson=function(){
 };
 document.addEventListener('DOMContentLoaded',()=>{
   $('#stage').addEventListener('click',next);
-  $('#nx').onclick=next; $('#pv').onclick=prev; $('#home').onclick=closeLesson;
+  $('#nx').onclick=next; const wb=$('#wbOpen'); if(wb) wb.onclick=toWB; $('#pv').onclick=prev; $('#home').onclick=closeLesson;
   $('#fs').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
   document.addEventListener('keydown',e=>{
     if($('#player').hidden) return;

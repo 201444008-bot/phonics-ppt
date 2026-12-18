@@ -40,14 +40,14 @@ const KID=`<svg viewBox="0 0 300 380" class="fig">
 </svg>`;
 
 // ---------- 그림 카드 이모지 ----------
-const EMO=[['꽃 위','🐝<br>🌸'],['부엌',`<svg viewBox="0 0 120 90" width="100%" height="100%"><rect x="4" y="8" width="112" height="22" rx="3" fill="#cfe3ea"/><rect x="10" y="12" width="30" height="14" rx="2" fill="#fff"/><rect x="45" y="12" width="30" height="14" rx="2" fill="#fff"/><rect x="80" y="12" width="30" height="14" rx="2" fill="#fff"/><rect x="4" y="44" width="112" height="42" rx="3" fill="#e9c99a"/><rect x="4" y="40" width="112" height="6" fill="#9aa7ad"/><rect x="12" y="52" width="28" height="28" rx="2" fill="#d9b483" stroke="#b88f5c"/><rect x="46" y="52" width="28" height="28" rx="2" fill="#555"/><circle cx="54" cy="44" r="0"/><ellipse cx="60" cy="40" rx="10" ry="2.5" fill="#333"/><rect x="51" y="30" width="18" height="10" rx="2" fill="#c0392b"/><path d="M53 27 Q56 22 55 18 M60 27 Q63 22 62 18 M67 27 Q70 22 69 18" stroke="#aaa" stroke-width="1.5" fill="none"/><rect x="80" y="52" width="28" height="28" rx="2" fill="#d9b483" stroke="#b88f5c"/><path d="M90 40 v-8 h8" stroke="#888" stroke-width="2.5" fill="none"/><circle cx="35" cy="66" r="1.5" fill="#7a5a33"/><circle cx="85" cy="66" r="1.5" fill="#7a5a33"/></svg>`],['잎','🍃'],['팥','🫘'],['옷','👕💧'],['꽃','🌸'],['값','🏷️'],['삶','👨‍👩‍👧'],['많다','🍎🍎🍎<br>🍎🍎🍎'],['좋다','👍'],['국화','🌼'],['좋아','👍'],['축구','⚽'],['참다','😣'],['넓게','🏞️'],['팔에 힘','💪'],['봄비','🌸<br>🌧️'],['식물','🪴'],['공룡','🦕'],['독립','🙌'],['칼날','🔪'],['첨성대','👑'],['같이','👫'],['솜이불','🛏️'],['웃는','😄'],['닭','🐓'],['엄지','👍'],['학교','🏫'],['국이','🍲'],['손잡고','👫'],['이불','🛏️']];
+const EMO=[['꽃 위','🐝<br>🌸'],['부엌',`<svg viewBox="0 0 120 90" width="100%" height="100%"><rect x="4" y="8" width="112" height="22" rx="3" fill="#cfe3ea"/><rect x="10" y="12" width="30" height="14" rx="2" fill="#fff"/><rect x="45" y="12" width="30" height="14" rx="2" fill="#fff"/><rect x="80" y="12" width="30" height="14" rx="2" fill="#fff"/><rect x="4" y="44" width="112" height="42" rx="3" fill="#e9c99a"/><rect x="4" y="40" width="112" height="6" fill="#9aa7ad"/><rect x="12" y="52" width="28" height="28" rx="2" fill="#d9b483" stroke="#b88f5c"/><rect x="46" y="52" width="28" height="28" rx="2" fill="#555"/><circle cx="54" cy="44" r="0"/><ellipse cx="60" cy="40" rx="10" ry="2.5" fill="#333"/><rect x="51" y="30" width="18" height="10" rx="2" fill="#c0392b"/><path d="M53 27 Q56 22 55 18 M60 27 Q63 22 62 18 M67 27 Q70 22 69 18" stroke="#aaa" stroke-width="1.5" fill="none"/><rect x="80" y="52" width="28" height="28" rx="2" fill="#d9b483" stroke="#b88f5c"/><path d="M90 40 v-8 h8" stroke="#888" stroke-width="2.5" fill="none"/><circle cx="35" cy="66" r="1.5" fill="#7a5a33"/><circle cx="85" cy="66" r="1.5" fill="#7a5a33"/></svg>`],['잎','🍃'],['팥','🫘'],['옷','👕💧'],['꽃','🌸'],['값','🏷️'],['삶','👨‍👩‍👧'],['많다','🍎🍎🍎<br>🍎🍎🍎'],['좋다','👍'],['국화','🌼'],['좋아','👍'],['축구','⚽'],['참다','😣'],['넓게','🏞️'],['팔에 힘','💪'],['봄비','🌸<br>🌧️'],['식물','🪴'],['공룡','🦕'],['독립','🙌'],['칼날','🔪'],['첨성대','👑'],['같이','👫'],['솜이불','🛏️'],['웃는','😄'],['닭','🐓'],['엄지','👍'],['학교','🏫'],['국이','🍲'],['손잡고','👫'],['이불','🛏️'],['갈 곳','🗺️<br>📍'],['활동','🏃‍♀️🤸'],['연락','📞<br>📱'],['석류',`<svg viewBox="0 0 100 100" width="80%" height="80%"><circle cx="50" cy="58" r="34" fill="#c0392b"/><path d="M40 26 l4 -12 l6 9 l6 -9 l4 12 z" fill="#a93226"/><ellipse cx="38" cy="48" rx="7" ry="10" fill="#e57368" opacity=".6"/></svg>`]];
 // 그림과 질문이 어울리도록 도입 질문을 바꿈 (교재 원문: "이게 뭐지요?")
 const QFIX={yang:'여기는 어디일까요?',parksj:'무엇이 젖었을까요?',parksh:'벌이 어디에 있지요?',leesj:'가격표에 적힌 이것을 뭐라고 하지요?',
  leeys:'가족이 함께 살아가는 모습을 뭐라고 할까요?',kimsh:'사과가 어때요?',jeonsg:'엄지를 들면 무슨 뜻이지요?',u4:'엄지를 들면 무슨 뜻이지요?',
  baekhb:'엄지를 들면서 뭐라고 말할까요?',kimeb:'이 공으로 하는 운동은 뭐지요?',shinej:'이 친구는 아파도 울지 않아요. 어떻게 하고 있는 걸까요?',
- kimsj:'들판이 어떻게 펼쳐져 있나요?',parkhsu:'이 친구가 뭐라고 말하고 있을까요?',ohjy:'봄에 내리는 비를 뭐라고 할까요?',
- jeonghy:'남에게 기대지 않고 혼자 힘으로 서는 것을 뭐라고 할까요?',yoonyw:'칼에서 날카로운 이 부분을 뭐라고 할까요?',
- kimgy:'이 금관은 옛날 어느 나라 것일까요?',u7:'이 금관은 옛날 어느 나라 것일까요?',nohhj:'두 친구가 어떻게 걷고 있나요?',u8:'두 친구가 어떻게 걷고 있나요?',
+ kimsj:'들판이 어떻게 펼쳐져 있나요?',parkhsu:'지도에 표시한 이곳은 어떤 곳일까요?',kimdw:'아이들이 몸을 움직여 하는 이것을 뭐라고 할까요?',parksh2:'무엇이 울고 있나요?',ohjy:'봄에 내리는 비를 뭐라고 할까요?',
+ yoonyw:'칼에서 날카로운 이 부분을 뭐라고 할까요?',
+ kimgy:'전화로 소식을 전하는 것을 뭐라고 할까요?',u7:'이 금관은 옛날 어느 나라 것일까요?',nohhj:'두 친구가 어떻게 걷고 있나요?',u8:'두 친구가 어떻게 걷고 있나요?',
  u2:'이 친구 얼굴에 무엇이 피었나요?',u6:'그릇에 담긴 이것은 뭐지요?'};
 const emoFor=a=>{for(const [k,e] of EMO) if(a.includes(k)) return e; return '🖼️';};
 
@@ -209,10 +209,11 @@ function end(){
   stopAll(); i=D.l.length; mouth(false);
   $('#dBub').classList.remove('show');
   const b=document.createElement('div'); b.className='endbox'; b.id='dEnd';
-  b.innerHTML=`<div class="et">대화를 다 봤어요!</div>${onPPT?'<button class="big" id="dEndPPT">PPT로 계속 ▶</button>':''}<button class="ghost" id="dAgain">↺ 처음부터 다시</button><button class="ghost" id="dEndHome">☰ 목차</button>`;
+  b.innerHTML=`<div class="et">대화를 다 봤어요!</div>${onPPT?'<button class="big" id="dEndPPT">PPT로 계속 ▶</button>':''}${window.hasWorkbook&&hasWorkbook(curId)?`<button class="${onPPT?'ghost':'big'} wbgo" id="dEndWB">📝 교재 활동지${onPPT?'로 바로':''}</button>`:''}<button class="ghost" id="dAgain">↺ 처음부터 다시</button><button class="ghost" id="dEndHome">☰ 목차</button>`;
   $('#dStage').appendChild(b);
   $('#dAgain').onclick=()=>{ b.remove(); playing=true; cards=[]; renderCards(); i=-1; go(0); };
   $('#dEndHome').onclick=close; if(onPPT) $('#dEndPPT').onclick=toPPT;
+  const wbb=$('#dEndWB'); if(wbb) wbb.onclick=()=>{ const t=$('#dTitle').textContent; stopAll(); $('#dlg').hidden=true; openWorkbook(curId, t+' · 교재 활동지'); };
 }
 function fit(){ const st=$('#dStage'); if(st) st.style.width=`min(100vw, calc((100vh - 46px) * 16 / 9))`; }
 
