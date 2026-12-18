@@ -178,7 +178,9 @@ function go(n){
     if(sound && 'speechSynthesis' in window && v){
       const u=new SpeechSynthesisUtterance(text); u.voice=v; u.lang=v.lang;
       if(who==='kid'||who==='child'){u.pitch=1.6;u.rate=1.08;} else if(who==='both'){u.pitch=1.3;u.rate=1.0;} else {u.pitch=1.05;u.rate=0.98;}
-      u.onend=done; u.onerror=done;
+      const t0=performance.now(), est=700+text.length*95;
+      const fin=()=>{ if(my!==token) return; const el=performance.now()-t0; if(el<est*0.4) timer=setTimeout(done,est-el); else done(); };
+      u.onend=fin; u.onerror=fin;
       speechSynthesis.speak(u);
     }else{
       timer=setTimeout(done, 700+text.length*95);
