@@ -67,8 +67,9 @@ function fmt(s){
   return esc(s).replace(/\[([^\]]+)\]/g,'<b class="pr">[$1]</b>').replace(/\(([^)]*)\)/g,'<i class="gest">($1)</i>');
 }
 function cardWords(a){
-  const out=[]; const re=/[‘'〈]([^’'〉]+)[’'〉]\s*(?:글자\s*)?카드/g; let m;
-  while((m=re.exec(a))) out.push(m[1]);
+  if(!/카드/.test(a)||/규칙 카드/.test(a)) return [];
+  const out=[]; const re=/[‘'〈]([^’'〉]+)[’'〉]/g; let m;
+  while((m=re.exec(a))) if(!out.includes(m[1])) out.push(m[1]);
   return out;
 }
 
