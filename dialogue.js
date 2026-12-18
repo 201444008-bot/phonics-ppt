@@ -40,7 +40,15 @@ const KID=`<svg viewBox="0 0 300 380" class="fig">
 </svg>`;
 
 // ---------- 그림 카드 이모지 ----------
-const EMO=[['꽃 위','🌸'],['부엌','🍳'],['잎','🍃'],['팥','🫘'],['옷','👕'],['꽃','🌸'],['값','🏷️'],['삶','🌱'],['많다','🍎'],['좋다','👍'],['국화','🌼'],['좋아','👍'],['축구','⚽'],['참다','😣'],['넓게','🏞️'],['팔에 힘','💪'],['봄비','🌧️'],['식물','🪴'],['공룡','🦕'],['독립','🙌'],['칼날','🔪'],['첨성대','🏛️'],['같이','🤝'],['솜이불','🛏️'],['웃는','😄'],['닭','🐓'],['엄지','👍'],['학교','🏫'],['국이','🍲'],['손잡고','👫'],['이불','🛏️']];
+const EMO=[['꽃 위','🐝<br>🌸'],['부엌',`<svg viewBox="0 0 120 90" width="100%" height="100%"><rect x="4" y="8" width="112" height="22" rx="3" fill="#cfe3ea"/><rect x="10" y="12" width="30" height="14" rx="2" fill="#fff"/><rect x="45" y="12" width="30" height="14" rx="2" fill="#fff"/><rect x="80" y="12" width="30" height="14" rx="2" fill="#fff"/><rect x="4" y="44" width="112" height="42" rx="3" fill="#e9c99a"/><rect x="4" y="40" width="112" height="6" fill="#9aa7ad"/><rect x="12" y="52" width="28" height="28" rx="2" fill="#d9b483" stroke="#b88f5c"/><rect x="46" y="52" width="28" height="28" rx="2" fill="#555"/><circle cx="54" cy="44" r="0"/><ellipse cx="60" cy="40" rx="10" ry="2.5" fill="#333"/><rect x="51" y="30" width="18" height="10" rx="2" fill="#c0392b"/><path d="M53 27 Q56 22 55 18 M60 27 Q63 22 62 18 M67 27 Q70 22 69 18" stroke="#aaa" stroke-width="1.5" fill="none"/><rect x="80" y="52" width="28" height="28" rx="2" fill="#d9b483" stroke="#b88f5c"/><path d="M90 40 v-8 h8" stroke="#888" stroke-width="2.5" fill="none"/><circle cx="35" cy="66" r="1.5" fill="#7a5a33"/><circle cx="85" cy="66" r="1.5" fill="#7a5a33"/></svg>`],['잎','🍃'],['팥','🫘'],['옷','👕💧'],['꽃','🌸'],['값','🏷️'],['삶','👨‍👩‍👧'],['많다','🍎🍎🍎<br>🍎🍎🍎'],['좋다','👍'],['국화','🌼'],['좋아','👍'],['축구','⚽'],['참다','😣'],['넓게','🏞️'],['팔에 힘','💪'],['봄비','🌸<br>🌧️'],['식물','🪴'],['공룡','🦕'],['독립','🙌'],['칼날','🔪'],['첨성대','👑'],['같이','👫'],['솜이불','🛏️'],['웃는','😄'],['닭','🐓'],['엄지','👍'],['학교','🏫'],['국이','🍲'],['손잡고','👫'],['이불','🛏️']];
+// 그림과 질문이 어울리도록 도입 질문을 바꿈 (교재 원문: "이게 뭐지요?")
+const QFIX={yang:'여기는 어디일까요?',parksj:'무엇이 젖었을까요?',parksh:'벌이 어디에 있지요?',leesj:'가격표에 적힌 이것을 뭐라고 하지요?',
+ leeys:'가족이 함께 살아가는 모습을 뭐라고 할까요?',kimsh:'사과가 어때요?',jeonsg:'엄지를 들면 무슨 뜻이지요?',u4:'엄지를 들면 무슨 뜻이지요?',
+ baekhb:'엄지를 들면서 뭐라고 말할까요?',kimeb:'이 공으로 하는 운동은 뭐지요?',shinej:'이 친구는 아파도 울지 않아요. 어떻게 하고 있는 걸까요?',
+ kimsj:'들판이 어떻게 펼쳐져 있나요?',parkhsu:'이 친구가 뭐라고 말하고 있을까요?',ohjy:'봄에 내리는 비를 뭐라고 할까요?',
+ jeonghy:'남에게 기대지 않고 혼자 힘으로 서는 것을 뭐라고 할까요?',yoonyw:'칼에서 날카로운 이 부분을 뭐라고 할까요?',
+ kimgy:'이 금관은 옛날 어느 나라 것일까요?',u7:'이 금관은 옛날 어느 나라 것일까요?',nohhj:'두 친구가 어떻게 걷고 있나요?',u8:'두 친구가 어떻게 걷고 있나요?',
+ u2:'이 친구 얼굴에 무엇이 피었나요?',u6:'그릇에 담긴 이것은 뭐지요?'};
 const emoFor=a=>{for(const [k,e] of EMO) if(a.includes(k)) return e; return '🖼️';};
 
 const ini=c=>{const n=c.charCodeAt(0)-0xAC00;return n>=0&&n<11172?Math.floor(n/588):-1;};
@@ -49,9 +57,10 @@ function speakable(s){
   s=s.replace(/\([^)]*\)/g,' ');
   s=s.replace(/((?:[가-힣]+\s+){0,2}[가-힣]+)\s*\[([가-힣\s]+)\]/g,(m,pre,p)=>{
     const w=pre.split(/\s+/), pc=p.replace(/\s/g,'');
-    for(let k=Math.min(3,w.length);k>=1;k--){const x=w.slice(-k).join(''); if(x.length===pc.length&&cv(x)===cv(pc)) return w.slice(0,-k).concat([p]).join(' ');}
-    return pre+' '+p;});
+    for(let k=Math.min(3,w.length);k>=1;k--){const x=w.slice(-k).join(''); if(x.length===pc.length&&cv(x)===cv(pc)) return w.slice(0,-k).concat(['«'+p+'»']).join(' ');}
+    return pre+' «'+p+'»';});
   s=s.replace(/\[([^\]]+)\]/g,(m,p)=>' '+p.replace(/·/g,', '));
+  s=s.replace(/«([^»]+)»(?=[가-힣])/g,'$1|').replace(/[«»]/g,'');
   return s.replace(/[‘’'〈〉"“”]/g,'').replace(/\s+/g,' ').trim();
 }
 function fmt(s){
@@ -67,10 +76,12 @@ function cardWords(a){
 let voices=[];
 function loadVoices(){ voices=(speechSynthesis.getVoices()||[]).filter(v=>/^ko/i.test(v.lang)); }
 if('speechSynthesis' in window){ loadVoices(); speechSynthesis.onvoiceschanged=loadVoices; }
-const pickVoice=()=>voices.find(v=>/SunHi|Heami|Yuna|Google|여/i.test(v.name))||voices[0]||null;
+const vscore=v=>(/Natural|Online|Neural/i.test(v.name)?100:0)+(/Google/i.test(v.name)?60:0)+(/SunHi|Yuna|SeoHyeon|JiMin/i.test(v.name)?10:0)+(/Heami/i.test(v.name)?5:0)-(/InJoon|BongJin|GookMin|Hyunsu|남/i.test(v.name)?30:0);
+const pickVoice=()=>voices.slice().sort((a,b)=>vscore(b)-vscore(a))[0]||null;
+const natural=v=>v&&vscore(v)>=60;
 
 // ---------- 상태 ----------
-let D=null,i=0,playing=false,sound=true,onPPT=null,timer=null,mouthT=null,token=0,cards=[];
+let curId=null,D=null,i=0,playing=false,sound=true,onPPT=null,timer=null,mouthT=null,token=0,cards=[];
 function build(){
   if($('#dlg')) return;
   const el=document.createElement('div'); el.id='dlg'; el.hidden=true;
@@ -85,7 +96,7 @@ function build(){
     <div class="bubble" id="dBub"><div class="who" id="dWho"></div><div class="act" id="dAct"></div><div class="say" id="dSay"></div></div>
     <div class="dcover" id="dCover"><div class="cbox"><div class="ct">선생님과 함께 규칙 알아보기</div><div class="cs" id="dSub"></div>
       <button id="dStart" class="big">▶ 대화 보기</button><button id="dSkip" class="ghost">PPT 바로 보기</button>
-      <div class="cn">언어재활사와 학생이 교재 대화를 소리 내어 주고받아요. 화면을 누르면 다음 말로 넘어가요.</div></div></div>
+      <div class="cn">언어재활사와 학생이 교재 대화를 소리 내어 주고받아요. 화면을 누르면 다음 말로 넘어가요.</div><div class="cn" id="dVoice"></div></div></div>
    </div></div>`;
   document.body.appendChild(el);
   $('#dHome').onclick=close; $('#dPrev').onclick=()=>go(i-1); $('#dNext').onclick=()=>go(i+1);
@@ -157,12 +168,14 @@ function go(n){
   if(n>=D.l.length){ return end(); }
   if(n!==i+1) rebuildTo(n);
   i=n; $('#dEnd')?.remove();
-  const [stage,who,act,say]=D.l[n];
+  let [stage,who,act,say]=D.l[n];
+  if(QFIX[curId] && /그림/.test(act) && /^이게 뭐지요\?$/.test(say)) say=QFIX[curId];
   $('#dChip').textContent=stage||'';
   props(act,say,who);
   const bub=$('#dBub'); bub.className='bubble '+who; bub.classList.remove('show'); void bub.offsetWidth; bub.classList.add('show');
   $('#dWho').textContent={slp:'언어재활사',child:'학생',both:'언어재활사 + 학생 (함께)'}[who];
-  $('#dAct').innerHTML=act?'('+esc(act)+')':''; $('#dAct').hidden=!act;
+  const actShow=/그림을 보여/.test(act)&&!/그림 아래/.test(act)?'그림 카드를 보여 주며':act;
+  $('#dAct').innerHTML=actShow?'('+esc(actShow)+')':''; $('#dAct').hidden=!act;
   $('#dSay').innerHTML=fmt(say);
   document.querySelectorAll('#dlg .ch').forEach(c=>c.classList.remove('focus'));
   (who==='both'?['#cSlp','#cKid']:[who==='slp'?'#cSlp':'#cKid']).forEach(s=>$(s).classList.add('focus'));
@@ -176,12 +189,16 @@ function go(n){
     mouth(true,who);
     const v=pickVoice();
     if(sound && 'speechSynthesis' in window && v){
-      const u=new SpeechSynthesisUtterance(text); u.voice=v; u.lang=v.lang;
-      if(who==='kid'||who==='child'){u.pitch=1.6;u.rate=1.08;} else if(who==='both'){u.pitch=1.3;u.rate=1.0;} else {u.pitch=1.05;u.rate=0.98;}
+      const parts=[]; text.split(/(?<=[.?!])\s+/).forEach(sn=>{ const q=sn.split('|'); q.forEach((x,ix)=>{ if(x.trim()) parts.push({t:x.trim(),gap:ix<q.length-1?140:320}); }); });
       const t0=performance.now(), est=700+text.length*95;
       const fin=()=>{ if(my!==token) return; const el=performance.now()-t0; if(el<est*0.4) timer=setTimeout(done,est-el); else done(); };
-      u.onend=fin; u.onerror=fin;
-      speechSynthesis.speak(u);
+      const say1=k=>{ if(my!==token) return; if(k>=parts.length) return fin();
+        const u=new SpeechSynthesisUtterance(parts[k].t); u.voice=v; u.lang=v.lang;
+        const nat=natural(v);
+        if(who==='child'){u.pitch=nat?1.22:1.3;u.rate=nat?1.02:1.0;} else if(who==='both'){u.pitch=1.12;u.rate=0.97;} else {u.pitch=1.0;u.rate=nat?0.98:0.93;}
+        u.onend=()=>{ timer=setTimeout(()=>say1(k+1),parts[k].gap); }; u.onerror=()=>say1(parts.length);
+        speechSynthesis.speak(u); };
+      say1(0);
     }else{
       timer=setTimeout(done, 700+text.length*95);
     }
@@ -199,14 +216,16 @@ function end(){
 function fit(){ const st=$('#dStage'); if(st) st.style.width=`min(100vw, calc((100vh - 46px) * 16 / 9))`; }
 
 window.openDialogue=function(id,title,ppt){
-  build(); D=window.DIALOGUES&&DIALOGUES[id]; if(!D) return ppt&&ppt();
+  build(); curId=id; D=window.DIALOGUES&&DIALOGUES[id]; if(!D) return ppt&&ppt();
   onPPT=ppt||null; i=-1; cards=[]; renderCards(); playing=false;
   $('#dTitle').textContent=title; $('#dSub').textContent=title;
   $('#dPPT').hidden=!onPPT; $('#dSkip').hidden=!onPPT;
   $('#dBub').classList.remove('show'); $('#dChip').textContent=''; $('#dEnd')?.remove();
   $('#dCover').hidden=false; $('#toc').hidden=true; $('#dlg').hidden=false; fit();
   document.documentElement.requestFullscreen?.().catch(()=>{});
-  loadVoices();
+  loadVoices(); showVoice(); setTimeout(showVoice,800);
 };
+function showVoice(){ const v=pickVoice(), el=$('#dVoice'); if(!el) return;
+  el.textContent=!v?'이 브라우저에는 한국어 음성이 없어 소리 없이 진행돼요.':natural(v)?'음성: '+v.name.replace(/ - .*/,''):'음성: '+v.name.replace(/ - .*/,'')+' · 더 자연스러운 목소리는 Microsoft Edge 또는 Chrome에서 열어 주세요.'; }
 window.addEventListener('resize',fit);
 })();
