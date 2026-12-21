@@ -69,13 +69,13 @@ function go(k){
   if(k<0||k>=pages.length) return;
   pi=k; const [p,lab]=pages[k];
   strokes=load(p); undo=[];
-  const img=$('#wbImg'); img.src=`workbook/p${String(p).padStart(3,'0')}.webp`;
+  const img=$('#wbImg'); img.src=`workbook/p${String(p).padStart(3,'0')}.webp?v=12`;
   $('#wbPg').textContent=`${k+1} / ${pages.length} · ${lab}`;
   document.querySelectorAll('#wbTabs button').forEach((b,j)=>b.classList.toggle('on',j===k));
   $('#wbPrev').disabled=k===0; $('#wbNext').disabled=k===pages.length-1;
   $('#wbScroll').scrollTop=0;
   if(img.complete) fitCanvas();
-  if(pages[k+1]){ const n=new Image(); n.src=`workbook/p${String(pages[k+1][0]).padStart(3,'0')}.webp`; }
+  if(pages[k+1]){ const n=new Image(); n.src=`workbook/p${String(pages[k+1][0]).padStart(3,'0')}.webp?v=12`; }
 }
 function fitCanvas(){
   const img=$('#wbImg'), cv=$('#wbCv'); if(!img.naturalWidth) return;
@@ -120,7 +120,7 @@ function print(list){
   let left=list.length;
   const done=()=>{ if(--left>0) return; setTimeout(()=>window.print(),150); };
   list.forEach(k=>{
-    const [p]=pages[k], src=`workbook/p${String(p).padStart(3,'0')}.webp`, out=new Image();
+    const [p]=pages[k], src=`workbook/p${String(p).padStart(3,'0')}.webp?v=12`, out=new Image();
     area.appendChild(out);
     const st=blank?[]:(k===pi?strokes:load(p));
     if(!st.length){ out.onload=done; out.onerror=done; out.src=src; return; }

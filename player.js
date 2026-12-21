@@ -5,7 +5,7 @@ let L=null, si=0, step=0, busy=[], layers={}, offs={}, timers=[];
 
 function pathPoints(p){
   // parse PowerPoint motion path (fractions of slide), return [[x,y],...]
-  const t=p.replace(/([MLCZEmlcze])/g,' $1 ').trim().split(/[\s,]+/);
+  const t=p.replace(/-?\d*\.?\d+[eE][-+]?\d+/g,m=>Number(m).toFixed(6)).replace(/([MLCZEmlcze])/g,' $1 ').trim().split(/[\s,]+/);
   let pts=[], cur=[0,0], i=0, cmd='M';
   const num=()=>parseFloat(t[i++]);
   while(i<t.length){
@@ -56,10 +56,10 @@ function show(n){
   timers.forEach(clearTimeout); timers=[];
   const S=L.slides[n]; si=n; step=0; offs={}; layers={};
   const box=$('#stage'); box.innerHTML='';
-  const bg=new Image(); bg.src=`${L.dir}/s${n+1}.jpg`; bg.className='bg'; box.appendChild(bg);
+  const bg=new Image(); bg.src=`${L.dir}/s${n+1}.jpg?v=12`; bg.className='bg'; box.appendChild(bg);
   S.shapes.forEach(sh=>{
     const b=L.boxes[`${n}_${sh.id}`]; if(!b) return;
-    const im=new Image(); im.src=`${L.dir}/s${n+1}_${sh.id}.webp`; im.className='ly';
+    const im=new Image(); im.src=`${L.dir}/s${n+1}_${sh.id}.webp?v=12`; im.className='ly';
     Object.assign(im.style,{left:b[0]+'%',top:b[1]+'%',width:b[2]+'%',height:b[3]+'%',visibility:sh.hide?'hidden':'visible'});
     if(S.trig && S.trig[sh.id]){im.classList.add('trig'); im.addEventListener('click',ev=>{ev.stopPropagation(); S.trig[sh.id].forEach(run);});}
     box.appendChild(im); layers[sh.id]=im;
@@ -67,7 +67,7 @@ function show(n){
   $('#pg').textContent=`${n+1} / ${L.slides.length}`;
   autoRun();
   // preload next
-  if(L.slides[n+1]){const p=new Image();p.src=`${L.dir}/s${n+2}.jpg`;}
+  if(L.slides[n+1]){const p=new Image();p.src=`${L.dir}/s${n+2}.jpg?v=12`;}
 }
 function autoRun(){
   const S=L.slides[si];
