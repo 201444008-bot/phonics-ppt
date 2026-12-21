@@ -56,10 +56,10 @@ function show(n){
   timers.forEach(clearTimeout); timers=[];
   const S=L.slides[n]; si=n; step=0; offs={}; layers={};
   const box=$('#stage'); box.innerHTML='';
-  const bg=new Image(); bg.src=`${L.dir}/s${n+1}.jpg?v=14`; bg.className='bg'; box.appendChild(bg);
+  const bg=new Image(); bg.src=`${L.dir}/s${n+1}.jpg?v=15`; bg.className='bg'; box.appendChild(bg);
   S.shapes.forEach(sh=>{
     const b=L.boxes[`${n}_${sh.id}`]; if(!b) return;
-    const im=new Image(); im.src=`${L.dir}/s${n+1}_${sh.id}.webp?v=14`; im.className='ly';
+    const im=new Image(); im.src=`${L.dir}/s${n+1}_${sh.id}.webp?v=15`; im.className='ly';
     Object.assign(im.style,{left:b[0]+'%',top:b[1]+'%',width:b[2]+'%',height:b[3]+'%',visibility:sh.hide?'hidden':'visible'});
     if(S.trig && S.trig[sh.id]){im.classList.add('trig'); im.addEventListener('click',ev=>{ev.stopPropagation(); S.trig[sh.id].forEach(run);});}
     box.appendChild(im); layers[sh.id]=im;
@@ -67,7 +67,7 @@ function show(n){
   $('#pg').textContent=`${n+1} / ${L.slides.length}`;
   autoRun();
   // preload next
-  if(L.slides[n+1]){const p=new Image();p.src=`${L.dir}/s${n+2}.jpg?v=14`;}
+  if(L.slides[n+1]){const p=new Image();p.src=`${L.dir}/s${n+2}.jpg?v=15`;}
 }
 function autoRun(){
   const S=L.slides[si];
